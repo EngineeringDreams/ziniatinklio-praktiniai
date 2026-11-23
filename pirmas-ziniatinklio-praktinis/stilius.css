@@ -40,6 +40,7 @@ header h1 {
 
 #menu {
     background-color: #23445f;
+    align-self: center;
 }
 
 #menu ul {

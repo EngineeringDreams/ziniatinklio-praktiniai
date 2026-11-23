@@ -1,6 +1,8 @@
-*{
+/*bendros taisykles visiems elementams*/
+* {
     box-sizing: border-box;
 }
+
 body {
     font-family: Arial, sans-serif;
     color: #263238;
@@ -8,14 +10,16 @@ body {
     margin: 0;
     line-height: 1.6;
 }
+
 #page {
     max-width: 1100px;
     margin: 25px auto;
     background-color: white;
     box-shadow: 0 3px 14px #cbd5df;
     border-radius: 8px;
-    overflow: hidden;
+    
 }
+/*pavadinimo, subpavadinimo ir meniu taisykles*/
 header {
     background-color: #315b7d;
     color: white;
@@ -28,23 +32,24 @@ header h1 {
     font-size: 32px;
 }
 
-.subheader {
+.subheader {/*panaudotas important*/
     margin: 6px 0 0;
-    color: #e4edf5 !important;
+    color: #e4edf5 !important; /*taisykle laikoma svarbesne uz kitas. nepazymetos taisykles laikomos maziau svarbiomis*/
     font-style: italic;
 }
 
 #menu {
     background-color: #23445f;
+  
 }
 
+
 #menu ul {
+    
+     display: flex;
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
 }
 
 #menu a {
@@ -58,6 +63,22 @@ header h1 {
 #menu a:hover {
     background-color: #477da5;
 }
+#search{
+    display: flex;
+  padding: 6px;
+  border: none;
+  font-size: 17px;
+  background-color: inherit;
+}
+#menu input[type=text] {
+  float: right;
+  padding: 6px;
+  border: none;
+  margin-top: 8px;
+  margin-right: 16px;
+  font-size: 17px;
+}
+/*puslapio turinio taisykles*/
 #content {
     display: grid;
     grid-template-columns: minmax(190px, 1fr) minmax(0, 2.2fr);
@@ -100,6 +121,7 @@ p {
 article a {
     color: #245f8b;
 }
+/*lenteles taisykles (zr. Komponentai.html)*/
 table {
     width: 100%;
     border-collapse: collapse;
@@ -128,6 +150,7 @@ tr:nth-child(even) {
     margin-top: 12px;
     border-radius: 5px;
 }
+/*galerijos ir jos nuotrauku taisykles*/
 .gallery-content {
     display: block;
     
@@ -144,20 +167,22 @@ body:has(.gallery-content) .gallery-content {
     margin-left: 25%;
     padding: 25px;
 }
-.gallery-content{
-    width: 800px;
-}
 
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: auto;
     margin-top: 20px;
+    width: 700px;
+}
+   .gallery-article {
     width: 100%;
+    margin: 0 auto;
 }
 
 .gallery figure {
     min-width: 0;
+    width: fit-content;
     margin: 0;
     border: 1px solid #d5dfe7;
     background-color: #f8fafc;
@@ -167,28 +192,54 @@ body:has(.gallery-content) .gallery-content {
 }
 
 .gallery img {
-    
+    width: 100%;
     height: 170px;
     object-fit: cover;
     display: block;
     border-radius: 4px;
+
 }
 
 .gallery figcaption {
     padding: 8px 2px 2px;
     text-align: center;
 }
-
+/*anketos taisykles*/
 form {
     max-width: 600px;
+    
 }
 
-form label {
+   
+
+
+form > label {
     display: block;
     margin-top: 12px;
     font-weight: bold;
 }
 
+/* Laukai yra vienoje eiluteje salia pavadinimu */
+.form-row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.form-row label {
+    font-weight: bold;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+/*panaudotas inherit*/
 form input[type="text"],
 form input[type="email"],
 form input[type="number"],
@@ -199,9 +250,15 @@ form textarea {
     padding: 10px;
     border: 1px solid #bdcbd7;
     border-radius: 5px;
-    margin-top: 4px;
-    font: inherit;
+    margin-top: 0;
+    font: inherit; /*perima font is body*/ 
     background-color: #fff;
+    align-items: center;
+    
+}
+form textarea {
+    display: block;
+    
 }
 
 form input:focus,
@@ -240,63 +297,62 @@ footer {
     text-align: center;
     padding: 14px;
 }
-
+/*panaudotas important*/
 footer p {
     color: white !important;
     margin: 0;
 }
+/*responsive dizaino taisykles*/
+@media (max-width: 1000px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
 
+    #page {
+        margin: 0;
+        border-radius: 0;
+    }
 
-
-
-@media (max-width: 800px) {
     #content {
         grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .gallery-content {
+        padding: 18px;
+    }
+
+    body:has(.gallery-content) #page > aside {
+        float: none;
+        width: auto;
+        margin: 18px 18px 0;
+    }
+
+    body:has(.gallery-content) .gallery-content {
+        margin-left: 0;
+        padding: 18px;
     }
 
     .gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    #page {
-        width: 100%;
-        margin: 0;
-    }
-
-    header {
-        padding: 18px 10px;
-    }
-
-    header h1 {
-        font-size: 25px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     #menu ul {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+        flex-direction: row;
     }
 
     #menu a {
-        text-align: center;
-        padding: 10px 5px;
+        padding: 11px 12px;
     }
+}
 
-    #content, .gallery-content {
-        padding: 12px;
-    }
-
+@media (max-width: 710px) {
     .gallery {
         grid-template-columns: 1fr;
     }
 
-    .gallery img {
-        height: auto;
-    }
-
-    th, td {
-        padding: 5px;
-        font-size: 14px;
+    header h1 {
+        font-size: 26px;
     }
 }

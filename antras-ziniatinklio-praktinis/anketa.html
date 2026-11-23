@@ -9,8 +9,8 @@
 <body>
 <div id="page">
     <header>
-        <h1>Anketa</h1>
-        <p class="subheader">Kompiuterio naudojimo įpročiai</p>
+        <h1>Kompiuterija</h1>
+        <p class="subheader">Viskas apie kompiuterius</p>
     </header>
 
     <nav id="menu">
@@ -20,25 +20,28 @@
             <li><a href="komponentai.html">Komponentai</a></li>
             <li><a href="galerija.html">Galerija</a></li>
             <li><a href="anketa.html">Anketa</a></li>
-        </ul>
-    </nav>
+            
 
+        </ul>
+         <li id="search"><input type="text" id="search" placeholder="Search.."></li>
+    </nav>
+   
     <main id="content">
         <aside id = "aside">
             <p>Duomenys neskelbiami ir nerenkami</p>
         </aside>
 
-        <article>
+        <article id="anketa">
             <h2>Anketa</h2>
             <form action="#" method="get">
-                <label for="vardas">Vardas:</label>
-                <input type="text" id="vardas" name="vardas" required>
+                
+                <label for="vardas">Vardas:</label><input type="text" id="vardas" name="vardas" required><br>
+                
+                
+                <label for="pastas">El. paštas:</label><input type="email" id="pastas" name="pastas" required><br>
 
-                <label for="pastas">El. paštas:</label>
-                <input type="email" id="pastas" name="pastas" required>
-
-                <label for="amzius">Amžius:</label>
-                <input type="number" id="amzius" name="amzius" min="1" max="120">
+               
+                 <label for="amzius">Amžius:</label><input type="number" id="amzius" name="amzius" min="1" max="120"><br>
 
                 <label for="platforma">Kokį kompiuteri naudoji?</label>
                 <select id="platforma" name="platforma">
@@ -46,27 +49,31 @@
                     <option value="nesiojamas">Nešiojamąjį kompiuterį</option>
                     <option value="abu">Abu</option>
                 </select>
-
+                
                 <p>Kam dažniausiai naudoji kompiuterį?</p>
-                <label class="choice"><input type="checkbox" name="naudojimas" value="mokslai"> Mokslams</label>
-                <label class="choice"><input type="checkbox" name="naudojimas" value="darbas"> Darbui</label>
-                <label class="choice"><input type="checkbox" name="naudojimas" value="zaidimai"> Žaidimams</label>
+                <label  class="choice"><input type="checkbox" name="naudojimas" value="mokslai"> Mokslams</label>
+                <label  class="choice"><input type="checkbox" name="naudojimas" value="darbas"> Darbui</label>
+                <label  class="choice"><input type="checkbox" name="naudojimas" value="zaidimai"> Žaidimams</label>
                 
 
                 <p>Ar domiesi kompiuterių komponentais?</p>
-                <label class="choice"><input type="radio" name="domiuosi" value="taip"> Taip</label>
-                <label class="choice"><input type="radio" name="domiuosi" value="ne"> Ne</label>
+                <label  class="choice"><input type="radio" name="domiuosi" value="taip"> Taip</label>
+                <label  class="choice"><input type="radio" name="domiuosi" value="ne"> Ne</label>
                 
                 <p>Kas yra Intel 4004?</p>
-                <label class="choice"><input type="radio" name="intel4004" value="procesorius"> Procesorius</label>
-                <label class="choice"><input type="radio" name="intel4004" value="atmintis"> Motininė plokštė</label>
-                <label class="choice"><input type="radio" name="intel4004" value="kietasisdiskas"> Kietasis diskas</label>
+                <label  class="choice"><input type="radio" name="intel4004" value="procesorius"> Procesorius</label>
+                <label  class="choice"><input type="radio" name="intel4004" value="atmintis"> Motininė plokštė</label>
+                <label  class="choice"><input type="radio" name="intel4004" value="kietasisdiskas"> Kietasis diskas</label>
 
-                <label for="data">Anketos pildymo data:</label>
-                <input type="date" id="data" name="data">
+                <div class="form-row">
+                    <label for="data">Anketos pildymo data:</label>
+                    <input type="date" id="data" name="data">
+                </div>
 
-                <label for="komentaras">Komentaras:</label>
-                <textarea id="komentaras" name="komentaras" rows="4"></textarea>
+                <div class="form-row">
+                    <label for="komentaras">Komentaras:</label>
+                    <textarea id="komentaras" name="komentaras" rows="4"></textarea>
+                </div>
 
                 <button type="submit">Pateikti</button>
                 <button type="reset" class="reset">Išvalyti</button>
