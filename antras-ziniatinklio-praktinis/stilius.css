@@ -182,7 +182,7 @@ body:has(.gallery-content) .gallery-content {
 
 .gallery figure {
     min-width: 0;
-    width: fit-content;
+    width: 100%;
     margin: 0;
     border: 1px solid #d5dfe7;
     background-color: #f8fafc;
@@ -335,7 +335,7 @@ footer p {
     }
 
     .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(1, minmax(0, flex));
     }
 
     #menu ul {
@@ -349,7 +349,24 @@ footer p {
 
 @media (max-width: 710px) {
     .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 12px;
+        
+        
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
+@media (max-width: 440px) {
+    .gallery {
         grid-template-columns: 1fr;
+        width: 100%;
+        gap: 12px;
+        
+        
     }
 
     header h1 {
