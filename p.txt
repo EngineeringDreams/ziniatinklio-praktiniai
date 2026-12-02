@@ -1,0 +1,65 @@
+BOOTSTRAP ĮDIEGIMO IR PAKEITIMŲ APRAŠYMAS
+
+BENDRI PAKEITIMAI VISUOSE 5 HTML FAILUOSE
+1. <html lang="lt"> – nurodyta, kad puslapio kalba yra lietuvių.
+2. Bootstrap CSS nuoroda pakeista į Bootstrap 5.3.3 CDN versiją. Ji įkelia Bootstrap paruoštas klases.
+3. Pridėta <link rel="stylesheet" href="stilius.css"> – prijungtas vietinis CSS failas. Visuose puslapiuose turi būti tas pats failas tame pačiame aplanke.
+4. #page pridėta „container-fluid px-0“ – Bootstrap konteineris užima visą galimą plotį, o px-0 panaikina vidinį horizontalų tarpą.
+5. Antraštei pridėta „text-center“ – tekstas centruojamas Bootstrap klase.
+6. Senas rankinis navigacijos <ul> ir netaisyklingai už <ul> buvęs paieškos <li> pakeisti Bootstrap navbar struktūra.
+7. „navbar navbar-expand-lg navbar-dark“ – Bootstrap navigacija; nuo lg (992 px) meniu rodomas horizontaliai, mažesniame ekrane suskleidžiamas.
+8. „navbar-toggler“ mygtukas – mobiliojo meniu atidarymo / uždarymo mygtukas.
+9. „data-bs-toggle="collapse"“ ir „data-bs-target="#mainNavbar"“ – nurodo Bootstrap JavaScript, kurį meniu bloką reikia suskleisti.
+10. „collapse navbar-collapse“ – meniu dalis, kuri suskleidžiama mažuose ekranuose.
+11. „navbar-nav“, „nav-item“, „nav-link“ – Bootstrap navigacijos sąrašo ir nuorodų klasės.
+12. Paieškos laukas perkeltas į formą su „d-flex“, o laukui pridėta „form-control“ – Bootstrap stiliaus paieškos laukas.
+13. Pagrindinis turinys įdėtas į „container-fluid“ – Bootstrap konteinerį su prisitaikančiais tarpais.
+14. „py-4 px-3 px-md-4“ – vertikalūs tarpai ir skirtingas horizontalus tarpas mažiems bei vidutiniams ekranams.
+15. „row g-4“ – Bootstrap eilučių sistema ir tarpai tarp stulpelių.
+16. Šoninei juostai priskirta „col-12 col-lg-3“ – telefone užima visą eilutę, dideliame ekrane 3 iš 12 Bootstrap stulpelių.
+17. Pagrindiniam straipsniui priskirta „col-12 col-lg-9“ – telefone užima visą eilutę, dideliame ekrane 9 iš 12 stulpelių.
+18. Šoninės juostos vidus apgaubtas „sidebar-box“ – klasė naudojama išsaugoti ankstesnį individualų šoninės juostos dizainą.
+19. Poraštei pridėta „text-center“ – turinys centruojamas.
+20. Bootstrap JavaScript nuoroda pakeista į 5.3.3 bundle failą. „bundle“ versijoje yra ir reikalingas Popper, todėl veikia navbar suskleidimas.
+
+PUSLAPIŲ SPECIFINIAI PAKEITIMAI
+
+index.html ir apiemus.html
+- Pagrindinio turinio bei šoninės juostos išdėstymas perkeltas į Bootstrap „row“, „col-12“ ir „col-lg-*“ klases.
+- Tekstinis turinys iš esmės nepakeistas.
+
+komponentai.html
+- Lentelė apgaubta „table-responsive“ bloku. Siaurame ekrane lentelę galima slinkti horizontaliai, užuot sugadinus viso puslapio plotį.
+- „table table-bordered table-striped align-middle“ prideda Bootstrap lentelės stilių, kraštines, pakaitines eilučių spalvas ir vertikalų lygiavimą.
+- Lentelės antraštė perkelta į „thead“, o duomenys – į „tbody“ semantiškai tvarkingesnei HTML struktūrai.
+- Paveikslėliui pridėtas alt tekstas, kad būtų aprašytas vaizdas.
+
+galerija.html
+- Galerija perkurta naudojant Bootstrap korteles „card“.
+- „row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3“ nurodo 1 kortelę eilutėje labai siaurame ekrane, 2 nuo sm (576 px), 3 nuo xl (1200 px), taip pat nustato tarpus.
+- Kiekvienas paveikslėlis įdėtas į „col“, kad Bootstrap galėtų valdyti stulpelių plotį.
+- „card h-100“ suvienodina kortelių aukštį eilutėje.
+- „card-img-top“ pritaiko paveikslėlį kortelės viršuje, „card-body“ – aprašymo sritį.
+
+anketa.html
+- Formos elementai išdėstyti Bootstrap „row g-3“ tinklelyje.
+- „col-12 col-md-6“ – telefone laukas užima visą plotį, nuo md (768 px) du laukai gali būti greta.
+- „form-label“, „form-control“ ir „form-select“ suteikia Bootstrap stilių etiketėms, įvesties laukams ir pasirinkimo sąrašui.
+- Checkbox ir radio pasirinkimai apgaubti „form-check“; įvestims pridėta „form-check-input“, etiketėms – „form-check-label“.
+- Pasirinkimų grupės įdėtos į „fieldset“ su „legend“, kad būtų aiškiau susietos.
+- Mygtukams pridėtos „btn btn-primary“ ir „btn btn-secondary“ klasės.
+- Pašalinti rankiniai <br> eilučių lūžiai, nes Bootstrap grid tarpus dabar valdo automatiškai.
+
+stilius.css
+- Pašalintos senos taisyklės, kurios dubliavo Bootstrap grid, navbar, formų ir galerijos išdėstymą.
+- Paliktos individualios spalvos, šriftai, šešėliai, kraštinės ir paveikslėlių išvaizda.
+- Pridėtos #menu .navbar-nav .nav-link taisyklės, kad Bootstrap meniu išlaikytų svetainės spalvas.
+- Pridėta .sidebar-box, kad šoninė juosta išlaikytų ankstesnį foną, padding ir kairiąją kraštinę.
+- Galerijos CSS dabar atsakingas už kortelių išvaizdą ir paveikslėlių aukštį, o stulpelių skaičių nustato Bootstrap.
+- Formų CSS palieka individualias kraštinių ir fokusavimo spalvas; plotį ir tarpus nustato Bootstrap klasės.
+- Media query taisyklės paliktos tik papildomiems mažų ekranų vizualiniams pakeitimams. Pagrindinį responsive išdėstymą atlieka Bootstrap.
+
+SVARBU
+- Visi 5 HTML failai ir stilius.css turi būti viename aplanke.
+- Interneto ryšys reikalingas, nes Bootstrap CSS ir JavaScript įkeliami iš jsDelivr CDN.
+- Jei dėstytojas reikalauja naudoti lokalius failus, Bootstrap galima atsisiųsti ir nuorodas pakeisti į vietinius failus.
